@@ -89,7 +89,15 @@
 
         <!-- Status Bar -->
         <StatusBar DockPanel.Dock="Bottom">
-            <StatusBarItem Content="Sajam knjiga"/>
+            <StatusBarItem Content="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"/>
+            <Separator/>
+            <StatusBarItem Content="{Binding SelectedItem.Header, ElementName=MainTabControl}"/>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusClock"
+                           Loaded="StatusClock_Loaded"
+                           Unloaded="StatusClock_Unloaded"/>
+            </StatusBarItem>
         </StatusBar>
 
         <!-- Centralni panel -->
