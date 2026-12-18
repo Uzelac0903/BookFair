@@ -29,6 +29,19 @@ namespace BookFair.WPF
 
         private readonly KnjigaController _knjigaController;
 
+        public ObservableCollection<PosetilacDTO> Posetioci { get; } = new();
+        private readonly PosetilacController _posetilacController = new();
+
+        private void UcitajPosetioce()
+        {
+            Posetioci.Clear();
+
+            foreach (Posetilac posetilac in _posetilacController.GetAll())
+            {
+                Posetioci.Add(new PosetilacDTO(posetilac));
+            }
+        }
+
         public MainWindow()
         {
             InitializeComponent();
@@ -40,6 +53,7 @@ namespace BookFair.WPF
             _knjigaController = new KnjigaController();
 
             DataContext = this;
+            UcitajPosetioce();
             UcitajAutore();
             UcitajKnjige();
         }

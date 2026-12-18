@@ -106,8 +106,18 @@
 
             <TabItem x:Name="PosetiociTab" Header="Posetioci">
                 <DataGrid x:Name="PosetiociDataGrid"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"/>
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          ItemsSource="{Binding Posetioci}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}" Width="*" MinWidth="140"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem x:Name="AutoriTab" Header="Autori">
