@@ -20,4 +20,9 @@ public class PosetilacController
     {
         return _posetilacService.GetAll();
     }
+
+    public bool Add(Posetilac posetilac)
+    {
+        return _posetilacService.Add(posetilac);
+    }
 }
