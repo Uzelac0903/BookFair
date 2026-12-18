@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using BookFair.WPF.DTO;
 
 namespace BookFair.WPF.Views
 {
@@ -17,9 +18,14 @@ namespace BookFair.WPF.Views
     /// </summary>
     public partial class AddAutor : Window
     {
+        public AutorDTO Autor { get; set; }
+
         public AddAutor()
         {
             InitializeComponent();
+
+            Autor = new AutorDTO();
+            DataContext = this;
         }
     }
 }
