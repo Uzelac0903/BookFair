@@ -1,0 +1,90 @@
+﻿<Window x:Class="BookFair.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookFair.WPF"
+        mc:Ignorable="d"
+        Title="Sajam knjiga" WindowStartupLocation="CenterScreen">
+    <DockPanel LastChildFill="True">
+
+        <!-- Menu Bar -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File"/>
+            <MenuItem Header="Edit"/>
+            <MenuItem Header="Help"/>
+        </Menu>
+
+        <!-- Toolbar -->
+        <ToolBar DockPanel.Dock="Top">
+        </ToolBar>
+
+        <!-- Status Bar -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem Content="Sajam knjiga"/>
+        </StatusBar>
+
+        <!-- Centralni panel -->
+        <!-- Centralni panel -->
+        <TabControl x:Name="MainTabControl">
+
+            <TabItem Header="Posetioci">
+                <DataGrid x:Name="PosetiociDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"/>
+            </TabItem>
+
+            <TabItem Header="Autori">
+                <DataGrid x:Name="AutoriDataGrid"
+              AutoGenerateColumns="False"
+              IsReadOnly="True">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime"
+                                Binding="{Binding Ime}"/>
+
+                        <DataGridTextColumn Header="Prezime"
+                                Binding="{Binding Prezime}"/>
+
+                        <DataGridTextColumn Header="Broj lične karte"
+                                Binding="{Binding BrojLicneKarte}"/>
+
+                        <DataGridTextColumn Header="Datum rođenja"
+                                Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy}"/>
+
+                        <DataGridTextColumn Header="E-mail"
+                                Binding="{Binding Email}"/>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Knjige">
+                <DataGrid x:Name="KnjigeDataGrid"
+              AutoGenerateColumns="False"
+              IsReadOnly="True">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN"
+                                Binding="{Binding ISBN}"/>
+
+                        <DataGridTextColumn Header="Naziv"
+                                Binding="{Binding Naziv}"/>
+
+                        <DataGridTextColumn Header="Cena"
+                                Binding="{Binding Cena}"/>
+
+                        <DataGridTextColumn Header="Godina izdanja"
+                                Binding="{Binding GodinaIzdanja}"/>
+
+                        <DataGridTextColumn Header="Žanr"
+                                Binding="{Binding Zanr}"/>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+            </TabItem>
+
+        </TabControl>
+
+    </DockPanel>
+</Window>

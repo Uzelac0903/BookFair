@@ -2,9 +2,9 @@
 using BookFair.Core.DAO;
 using BookFair.Core.Models;
 using BookFair.Core.Services;
+using BookFair.Core.Utils;
 
-string dataDirectory = Path.Combine(
-    Directory.GetCurrentDirectory(), "Data");
+string dataDirectory = DataPath.GetDataDirectory();
 
 PosetilacDAO dao = new(dataDirectory);
 PosetilacService service = new(dao);
