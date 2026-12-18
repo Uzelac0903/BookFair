@@ -10,9 +10,77 @@
 
         <!-- Menu Bar -->
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="File"/>
-            <MenuItem Header="Edit"/>
-            <MenuItem Header="Help"/>
+            <MenuItem Header="File">
+                <MenuItem.Icon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8A5;"/>
+                </MenuItem.Icon>
+                <MenuItem Header="New" IsEnabled="False">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Save" IsEnabled="False">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Open">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;"/>
+                    </MenuItem.Icon>
+                    <MenuItem Header="Posetioci" Click="OpenPosetioci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Knjige" Click="OpenKnjige_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE736;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Autori" Click="OpenAutori_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Izdavači" IsEnabled="False">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="Close" Click="CloseWindow_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Edit">
+                <MenuItem.Icon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
+                </MenuItem.Icon>
+                <MenuItem Header="Edit" IsEnabled="False">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Delete" IsEnabled="False">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem.Icon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE897;"/>
+                </MenuItem.Icon>
+                <MenuItem Header="About" Click="About_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
         </Menu>
 
         <!-- Toolbar -->
@@ -54,17 +122,35 @@
 
         <!-- Status Bar -->
         <StatusBar DockPanel.Dock="Bottom">
-            <StatusBarItem Content="Sajam knjiga"/>
+            <StatusBarItem Content="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"/>
+            <Separator/>
+            <StatusBarItem Content="{Binding SelectedItem.Header, ElementName=MainTabControl}"/>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusClock"
+                           Loaded="StatusClock_Loaded"
+                           Unloaded="StatusClock_Unloaded"/>
+            </StatusBarItem>
         </StatusBar>
 
         <!-- Centralni panel -->
         <!-- Centralni panel -->
         <TabControl x:Name="MainTabControl">
 
-            <TabItem Header="Posetioci">
+            <TabItem x:Name="PosetiociTab" Header="Posetioci">
                 <DataGrid x:Name="PosetiociDataGrid"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"/>
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          ItemsSource="{Binding Posetioci}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}" Width="*" MinWidth="140"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem x:Name="AutoriTab" Header="Autori">
@@ -93,7 +179,7 @@
                 </DataGrid>
             </TabItem>
 
-            <TabItem Header="Knjige">
+            <TabItem x:Name="KnjigeTab" Header="Knjige">
                 <DataGrid x:Name="KnjigeDataGrid"
               AutoGenerateColumns="False"
               IsReadOnly="True"
