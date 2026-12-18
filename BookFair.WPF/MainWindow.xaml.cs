@@ -12,6 +12,7 @@ using System.Collections.ObjectModel;
 using BookFair.Core.Models;
 using BookFair.WPF.Controllers;
 using BookFair.WPF.DTO;
+using BookFair.WPF.Views;
 namespace BookFair.WPF
 {
     /// <summary>
@@ -59,6 +60,16 @@ namespace BookFair.WPF
             foreach (Knjiga knjiga in _knjigaController.GetAll())
             {
                 Knjige.Add(new KnjigaDTO(knjiga));
+            }
+        }
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedItem == AutoriTab)
+            {
+                AddAutor prozor = new AddAutor();
+
+                prozor.Owner = this;
+                prozor.ShowDialog();
             }
         }
     }
