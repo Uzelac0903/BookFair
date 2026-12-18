@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.7.11911.148 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookFair.Core", "BookFair.Core\BookFair.Core.csproj", "{A84D40EA-BF5E-4CBA-9D1A-BCFCA7027C06}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookFair.Console", "BookFair.Console\BookFair.Console.csproj", "{68C17F6E-5391-443A-B76D-FEEB058886B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookFair.WPF", "BookFair.WPF\BookFair.WPF.csproj", "{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -41,8 +43,23 @@ Global
 		{68C17F6E-5391-443A-B76D-FEEB058886B0}.Release|x64.Build.0 = Release|Any CPU
 		{68C17F6E-5391-443A-B76D-FEEB058886B0}.Release|x86.ActiveCfg = Release|Any CPU
 		{68C17F6E-5391-443A-B76D-FEEB058886B0}.Release|x86.Build.0 = Release|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Debug|x64.Build.0 = Debug|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Debug|x86.Build.0 = Debug|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Release|x64.ActiveCfg = Release|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Release|x64.Build.0 = Release|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Release|x86.ActiveCfg = Release|Any CPU
+		{8E5AC0A8-2A6A-481E-A4A4-B0796EB9EFAC}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {01AA861B-55B1-449E-91C6-3584DF58C1AC}
 	EndGlobalSection
 EndGlobal

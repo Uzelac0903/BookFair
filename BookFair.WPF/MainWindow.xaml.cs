@@ -1,0 +1,65 @@
+﻿using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Collections.ObjectModel;
+using BookFair.Core.Models;
+using BookFair.WPF.Controllers;
+using BookFair.WPF.DTO;
+namespace BookFair.WPF
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        public ObservableCollection<AutorDTO> Autori { get; set; } 
+            = new ObservableCollection<AutorDTO>();
+
+        private readonly AutorController _autorController;
+
+        public ObservableCollection<KnjigaDTO> Knjige { get; set; }
+    = new ObservableCollection<KnjigaDTO>();
+
+        private readonly KnjigaController _knjigaController;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            Width = SystemParameters.PrimaryScreenWidth * 0.75;
+            Height = SystemParameters.PrimaryScreenHeight * 0.75;
+
+            _autorController = new AutorController();
+            _knjigaController = new KnjigaController();
+
+            DataContext = this;
+            UcitajAutore();
+            UcitajKnjige();
+        }
+        private void UcitajAutore()
+        {
+            Autori.Clear();
+
+            foreach (Autor autor in _autorController.GetAll())
+            {
+                Autori.Add(new AutorDTO(autor));
+            }
+        }
+        private void UcitajKnjige()
+        {
+            Knjige.Clear();
+
+            foreach (Knjiga knjiga in _knjigaController.GetAll())
+            {
+                Knjige.Add(new KnjigaDTO(knjiga));
+            }
+        }
+    }
+}
