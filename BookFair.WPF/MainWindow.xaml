@@ -36,8 +36,9 @@
 
             <TabItem Header="Autori">
                 <DataGrid x:Name="AutoriDataGrid"
-              AutoGenerateColumns="False"
-              IsReadOnly="True">
+          AutoGenerateColumns="False"
+          IsReadOnly="True"
+          ItemsSource="{Binding Autori}">
 
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime"
@@ -62,7 +63,8 @@
             <TabItem Header="Knjige">
                 <DataGrid x:Name="KnjigeDataGrid"
               AutoGenerateColumns="False"
-              IsReadOnly="True">
+              IsReadOnly="True"
+              ItemsSource="{Binding Knjige}" >
 
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN"
