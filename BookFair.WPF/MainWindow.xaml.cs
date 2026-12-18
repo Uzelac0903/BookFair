@@ -78,7 +78,15 @@ namespace BookFair.WPF
         }
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabControl.SelectedItem == AutoriTab)
+            if (MainTabControl.SelectedItem == PosetiociTab)
+            {
+                var prozor = new AddPosetilac(_posetilacController) { Owner = this };
+                if (prozor.ShowDialog() == true)
+                {
+                    UcitajPosetioce();
+                }
+            }
+            else if (MainTabControl.SelectedItem == AutoriTab)
             {
                 AddAutor prozor = new AddAutor();
 

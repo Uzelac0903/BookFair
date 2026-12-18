@@ -14,7 +14,16 @@
                 <MenuItem.Icon>
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8A5;"/>
                 </MenuItem.Icon>
-                <MenuItem Header="New" IsEnabled="False">
+                <MenuItem Header="New" Click="Add_Click">
+                    <MenuItem.Style>
+                        <Style TargetType="MenuItem">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected, ElementName=KnjigeTab}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </MenuItem.Style>
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/>
                     </MenuItem.Icon>
