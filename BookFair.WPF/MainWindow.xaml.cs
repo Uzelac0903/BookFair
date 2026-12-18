@@ -76,6 +76,45 @@ namespace BookFair.WPF
                 Knjige.Add(new KnjigaDTO(knjiga));
             }
         }
+
+        private void DeletePosetilac_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedItem != PosetiociTab)
+                return;
+
+            const string naslov = "Brisanje posetioca";
+            if (PosetiociDataGrid.SelectedItem is not PosetilacDTO izabrani)
+            {
+                MessageBox.Show(this, "Izaberite posetioca u tabeli.", naslov);
+                return;
+            }
+
+            var potvrda = MessageBox.Show(this,
+                $"Da li želite da obrišete posetioca {izabrani.Ime} {izabrani.Prezime} " +
+                $"({izabrani.BrojClanskeKarte})?",
+                naslov, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+
+            if (potvrda != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                if (_posetilacController.Delete(izabrani.BrojClanskeKarte, out string poruka))
+                    Posetioci.Remove(izabrani);
+                else
+                {
+                    MessageBox.Show(this, poruka, naslov);
+                    UcitajPosetioce();
+                }
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException
+                or FormatException or IndexOutOfRangeException or ArgumentException or OverflowException)
+            {
+                MessageBox.Show(this, $"Greška pri radu sa podacima: {ex.Message}",
+                    naslov, MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void EditPosetilac_Click(object sender, RoutedEventArgs e)
         {
             if (MainTabControl.SelectedItem != PosetiociTab)
