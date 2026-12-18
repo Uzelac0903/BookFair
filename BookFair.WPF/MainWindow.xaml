@@ -15,15 +15,6 @@
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8A5;"/>
                 </MenuItem.Icon>
                 <MenuItem Header="New" Click="Add_Click">
-                    <MenuItem.Style>
-                        <Style TargetType="MenuItem">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsSelected, ElementName=KnjigeTab}" Value="True">
-                                    <Setter Property="IsEnabled" Value="False"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </MenuItem.Style>
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/>
                     </MenuItem.Icon>
@@ -69,8 +60,16 @@
                 <MenuItem.Icon>
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                 </MenuItem.Icon>
-                <MenuItem Header="Edit" Click="EditPosetilac_Click"
-                          IsEnabled="{Binding IsSelected, ElementName=PosetiociTab}">
+                <MenuItem Header="Edit" Click="EditEntitet_Click">
+                    <MenuItem.Style>
+                        <Style TargetType="MenuItem">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected, ElementName=AutoriTab}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </MenuItem.Style>
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                     </MenuItem.Icon>
