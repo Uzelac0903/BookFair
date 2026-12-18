@@ -85,6 +85,39 @@
 
         <!-- Toolbar -->
         <ToolBar DockPanel.Dock="Top">
+
+            <Button x:Name="AddButton"
+        ToolTip="Dodaj novi entitet"
+        Width="35" Height="35"
+        Click="Add_Click">
+                <TextBlock Text="+" FontSize="24"/>
+            </Button>
+
+            <Button x:Name="EditButton"
+            ToolTip="Izmeni izabrani entitet"
+            Width="35" Height="35">
+                <TextBlock Text="✎" FontSize="24"/>
+            </Button>
+
+            <Button x:Name="DeleteButton"
+            ToolTip="Obriši izabrani entitet"
+            Width="35" Height="35">
+                <TextBlock Text="✕" FontSize="24"/>
+            </Button>
+
+            <Separator/>
+
+            <TextBox x:Name="SearchTextBox"
+             Width="180"
+             VerticalContentAlignment="Center"
+             ToolTip="Unesite kriterijum pretrage"/>
+
+            <Button x:Name="SearchButton"
+            ToolTip="Pretraži"
+            Width="35" Height="35">
+                <TextBlock Text="🔍" FontSize="18"/>
+            </Button>
+
         </ToolBar>
 
         <!-- Status Bar -->
