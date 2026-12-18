@@ -25,4 +25,15 @@ public class PosetilacController
     {
         return _posetilacService.Add(posetilac);
     }
+
+    public Posetilac? GetByBrojClanskeKarte(string brojClanskeKarte)
+    {
+        return _posetilacService.GetAll()
+            .FirstOrDefault(p => p.BrojClanskeKarte == brojClanskeKarte);
+    }
+
+    public bool Update(Posetilac posetilac)
+    {
+        return _posetilacService.Update(posetilac);
+    }
 }
