@@ -69,7 +69,8 @@
                 <MenuItem.Icon>
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                 </MenuItem.Icon>
-                <MenuItem Header="Edit" IsEnabled="False">
+                <MenuItem Header="Edit" Click="EditPosetilac_Click"
+                          IsEnabled="{Binding IsSelected, ElementName=PosetiociTab}">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                     </MenuItem.Icon>

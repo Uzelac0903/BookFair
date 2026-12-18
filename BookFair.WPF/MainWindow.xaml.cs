@@ -76,6 +76,30 @@ namespace BookFair.WPF
                 Knjige.Add(new KnjigaDTO(knjiga));
             }
         }
+        private void EditPosetilac_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedItem != PosetiociTab)
+                return;
+
+            if (PosetiociDataGrid.SelectedItem is not PosetilacDTO izabrani)
+            {
+                MessageBox.Show(this, "Izaberite posetioca u tabeli.", "Izmena posetioca");
+                return;
+            }
+
+            var posetilac = _posetilacController.GetByBrojClanskeKarte(izabrani.BrojClanskeKarte);
+            if (posetilac == null)
+            {
+                UcitajPosetioce();
+                MessageBox.Show(this, "Posetilac više ne postoji.", "Izmena posetioca");
+                return;
+            }
+
+            var prozor = new EditPosetilac(_posetilacController, posetilac) { Owner = this };
+            if (prozor.ShowDialog() == true)
+                UcitajPosetioce();
+        }
+
         private void Add_Click(object sender, RoutedEventArgs e)
         {
             if (MainTabControl.SelectedItem == PosetiociTab)
