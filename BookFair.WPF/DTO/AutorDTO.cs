@@ -150,6 +150,23 @@ public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         get
         {
+            // Serializer koristi | između polja i po jedan red za svakog autora.
+            string? unos = columnName switch
+            {
+                nameof(Ime) => Ime,
+                nameof(Prezime) => Prezime,
+                nameof(Ulica) => Ulica,
+                nameof(Broj) => Broj,
+                nameof(Grad) => Grad,
+                nameof(Drzava) => Drzava,
+                nameof(Telefon) => Telefon,
+                nameof(Email) => Email,
+                nameof(BrojLicneKarte) => BrojLicneKarte,
+                _ => null
+            };
+            if (unos != null && (unos.Contains('|') || unos.Contains('\r') || unos.Contains('\n')))
+                return "Uklonite znak | ili prelom reda.";
+
             if (columnName == "Ime")
             {
                 if (string.IsNullOrWhiteSpace(Ime))

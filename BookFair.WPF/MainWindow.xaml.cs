@@ -151,10 +151,9 @@ namespace BookFair.WPF
             }
             else if (MainTabControl.SelectedItem == AutoriTab)
             {
-                AddAutor prozor = new AddAutor();
-
-                prozor.Owner = this;
-                prozor.ShowDialog();
+                var prozor = new AddAutor(_autorController) { Owner = this };
+                if (prozor.ShowDialog() == true)
+                    UcitajAutore();
             }
         }
     }

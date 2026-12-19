@@ -20,6 +20,12 @@ public class AutorController
             autorDAO, autorKnjigaDAO);
     }
 
+    public bool Add(Autor autor)
+    {
+        autor.BrojLicneKarte = autor.BrojLicneKarte.Trim();
+        return _autorService.Add(autor);
+    }
+
     public List<Autor> GetAll()
     {
         return _autorService.GetAll();

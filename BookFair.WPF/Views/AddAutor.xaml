@@ -96,7 +96,7 @@ ResizeMode="NoResize">
                 ValidatesOnDataErrors=True}"/>
 
         <Label Grid.Row="9" Content="Broj lične karte:"/>
-        <TextBox Grid.Row="9" Grid.Column="1"
+        <TextBox x:Name="BrojKarte" Grid.Row="9" Grid.Column="1"
          Margin="0,5"
          Text="{Binding Autor.BrojLicneKarte,
                 UpdateSourceTrigger=PropertyChanged,
@@ -117,6 +117,7 @@ ResizeMode="NoResize">
             <Button Content="Potvrdi"
                 Width="100" Height="30"
                 Margin="5"
+                Click="Potvrdi_Click"
                 IsEnabled="{Binding Autor.IsValid}"/>
 
             <Button Content="Odustani"

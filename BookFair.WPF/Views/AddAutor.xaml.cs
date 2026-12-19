@@ -10,6 +10,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BookFair.WPF.DTO;
+using BookFair.WPF.Controllers;
+using System.IO;
 
 namespace BookFair.WPF.Views
 {
@@ -18,14 +20,62 @@ namespace BookFair.WPF.Views
     /// </summary>
     public partial class AddAutor : Window
     {
-        public AutorDTO Autor { get; set; }
+        private readonly AutorController _controller;
+        public AutorDTO Autor { get; } = new();
 
-        public AddAutor()
+        public AddAutor(AutorController controller)
         {
+            _controller = controller;
             InitializeComponent();
 
-            Autor = new AutorDTO();
+            // Validacija radi odmah, ali prvo sačekaj da korisnik uđe u polje.
+            foreach (Control polje in ((Grid)Content).Children.OfType<Control>())
+            {
+                if (polje is not (TextBox or DatePicker))
+                    continue;
+
+                polje.SetValue(Validation.ErrorTemplateProperty, null);
+                polje.GotKeyboardFocus += PrviFokus;
+            }
             DataContext = this;
+        }
+
+        private void PrviFokus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            var polje = (Control)sender;
+            polje.GotKeyboardFocus -= PrviFokus;
+            polje.ClearValue(Validation.ErrorTemplateProperty);
+            polje.SetBinding(ToolTipProperty,
+                new Binding
+                {
+                    Source = polje,
+                    Path = new PropertyPath("(0)/ErrorContent", Validation.ErrorsProperty)
+                });
+        }
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            if (!Autor.IsValid)
+                return;
+
+            try
+            {
+                if (!_controller.Add(Autor.ToAutor()))
+                {
+                    MessageBox.Show(this, "Autor sa tim brojem lične karte već postoji.",
+                        Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+                    BrojKarte.Focus();
+                    BrojKarte.SelectAll();
+                    return;
+                }
+                DialogResult = true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
+                or FormatException or IndexOutOfRangeException or OverflowException)
+            {
+                MessageBox.Show(this, $"Proverite datoteku sa autorima. {ex.Message}",
+                    "Čuvanje nije uspelo", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
