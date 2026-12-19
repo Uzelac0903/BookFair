@@ -115,6 +115,47 @@ namespace BookFair.WPF
             }
         }
 
+        private void OtvoriKnjigu(bool izmena)
+        {
+            try
+            {
+                Knjiga? knjiga = null;
+                if (izmena)
+                {
+                    if (KnjigeDataGrid.SelectedItem is not KnjigaDTO izabrana)
+                    {
+                        MessageBox.Show(this, "Izaberite knjigu u tabeli.", "Izmena knjige");
+                        return;
+                    }
+
+                    knjiga = _knjigaController.GetByISBN(izabrana.ISBN);
+                    if (knjiga == null)
+                    {
+                        UcitajKnjige();
+                        MessageBox.Show(this, "Knjiga više ne postoji.", "Izmena knjige");
+                        return;
+                    }
+                }
+
+                var prozor = new KnjigaForma(_knjigaController, knjiga) { Owner = this };
+                if (prozor.ShowDialog() == true)
+                    UcitajKnjige();
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException
+                or FormatException or OverflowException or IndexOutOfRangeException)
+            {
+                MessageBox.Show(this, ex.Message, "Greška pri učitavanju", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void EditEntitet_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedItem == KnjigeTab)
+                OtvoriKnjigu(izmena: true);
+            else if (MainTabControl.SelectedItem == PosetiociTab)
+                EditPosetilac_Click(sender, e);
+        }
+
         private void EditPosetilac_Click(object sender, RoutedEventArgs e)
         {
             if (MainTabControl.SelectedItem != PosetiociTab)
@@ -141,7 +182,11 @@ namespace BookFair.WPF
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            if (MainTabControl.SelectedItem == PosetiociTab)
+            if (MainTabControl.SelectedItem == KnjigeTab)
+            {
+                OtvoriKnjigu(izmena: false);
+            }
+            else if (MainTabControl.SelectedItem == PosetiociTab)
             {
                 var prozor = new AddPosetilac(_posetilacController) { Owner = this };
                 if (prozor.ShowDialog() == true)
