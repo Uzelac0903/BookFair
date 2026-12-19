@@ -13,6 +13,20 @@ public partial class MainWindow
     private void OpenAutori_Click(object sender, RoutedEventArgs e)
         => MainTabControl.SelectedItem = AutoriTab;
 
+    private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var prozor = new Views.IzdavaciProzor(new Controllers.IzdavacController()) { Owner = this };
+            prozor.ShowDialog();
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or IndexOutOfRangeException)
+        {
+            MessageBox.Show(this, ex.Message, "Učitavanje izdavača nije uspelo",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
     private void CloseWindow_Click(object sender, RoutedEventArgs e)
         => Close();
 
