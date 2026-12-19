@@ -23,10 +23,19 @@ namespace BookFair.WPF.Views
         private readonly AutorController _controller;
         public AutorDTO Autor { get; } = new();
 
-        public AddAutor(AutorController controller)
+        private readonly bool _izmena;
+
+        public AddAutor(AutorController controller, BookFair.Core.Models.Autor? original = null)
         {
             _controller = controller;
             InitializeComponent();
+            _izmena = original != null;
+            if (original != null)
+            {
+                Autor = new AutorDTO(original);
+                Title = "Izmena autora";
+                BrojKarte.IsReadOnly = true;
+            }
 
             // Validacija radi odmah, ali prvo sačekaj da korisnik uđe u polje.
             foreach (Control polje in ((Grid)Content).Children.OfType<Control>())
@@ -60,7 +69,15 @@ namespace BookFair.WPF.Views
 
             try
             {
-                if (!_controller.Add(Autor.ToAutor()))
+                if (_izmena)
+                {
+                    if (!_controller.Update(Autor.ToAutor()))
+                    {
+                        MessageBox.Show(this, "Autor više nije dostupan ili su podaci neispravni.", Title);
+                        return;
+                    }
+                }
+                else if (!_controller.Add(Autor.ToAutor()))
                 {
                     MessageBox.Show(this, "Autor sa tim brojem lične karte već postoji.",
                         Title, MessageBoxButton.OK, MessageBoxImage.Warning);

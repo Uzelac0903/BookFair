@@ -26,6 +26,8 @@ public class AutorController
         return _autorService.Add(autor);
     }
 
+    public bool Update(Autor autor) => _autorService.Update(autor);
+
     public List<Autor> GetAll()
     {
         return _autorService.GetAll();

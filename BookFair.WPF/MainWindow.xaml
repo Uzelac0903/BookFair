@@ -61,15 +61,6 @@
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                 </MenuItem.Icon>
                 <MenuItem Header="Edit" Click="EditEntitet_Click">
-                    <MenuItem.Style>
-                        <Style TargetType="MenuItem">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsSelected, ElementName=AutoriTab}" Value="True">
-                                    <Setter Property="IsEnabled" Value="False"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </MenuItem.Style>
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                     </MenuItem.Icon>
@@ -103,7 +94,7 @@
                 <TextBlock Text="+" FontSize="24"/>
             </Button>
 
-            <Button x:Name="EditButton"
+            <Button x:Name="EditButton" Click="EditEntitet_Click"
             ToolTip="Izmeni izabrani entitet"
             Width="35" Height="35">
                 <TextBlock Text="✎" FontSize="24"/>
@@ -164,7 +155,7 @@
             </TabItem>
 
             <TabItem x:Name="AutoriTab" Header="Autori">
-                <DataGrid x:Name="AutoriDataGrid"
+                <DataGrid x:Name="AutoriDataGrid" SelectionMode="Single"
           AutoGenerateColumns="False"
           IsReadOnly="True"
           ItemsSource="{Binding Autori}">

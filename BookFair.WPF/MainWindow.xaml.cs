@@ -154,6 +154,8 @@ namespace BookFair.WPF
                 OtvoriKnjigu(izmena: true);
             else if (MainTabControl.SelectedItem == PosetiociTab)
                 EditPosetilac_Click(sender, e);
+            else if (MainTabControl.SelectedItem == AutoriTab)
+                SaProveromPodataka(IzmeniAutora);
         }
 
         private void EditPosetilac_Click(object sender, RoutedEventArgs e)
