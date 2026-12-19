@@ -10,10 +10,13 @@ public class KnjigaController
     private readonly KnjigaService _knjigaService;
     private readonly IzdavacService _izdavacService;
 
+    private readonly KupovinaService _kupovine;
+
     public KnjigaController()
     {
         string dataDirectory = DataPath.GetDataDirectory();
 
+        _kupovine = new KupovinaService(new KupovinaDAO(dataDirectory));
         KnjigaDAO knjigaDAO = new(dataDirectory);
         AutorKnjigaDAO autorKnjigaDAO = new(dataDirectory);
 
@@ -40,6 +43,19 @@ public class KnjigaController
     public bool Update(Knjiga knjiga)
     {
         return _knjigaService.Update(knjiga);
+    }
+
+    public bool Delete(string isbn, out string poruka)
+    {
+        if (_kupovine.GetAll().Any(k => k.ISBN == isbn))
+        {
+            poruka = "Knjiga ima evidentirane kupovine i ne može se obrisati.";
+            return false;
+        }
+
+        bool obrisana = _knjigaService.Delete(isbn);
+        poruka = obrisana ? string.Empty : "Knjiga više ne postoji.";
+        return obrisana;
     }
 
     public List<Knjiga> GetAll()

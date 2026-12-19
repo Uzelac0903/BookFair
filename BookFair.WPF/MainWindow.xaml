@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookFair.WPF"
         mc:Ignorable="d"
-        Title="Sajam knjiga" WindowStartupLocation="CenterScreen">
+        Title="Sajam knjiga" WindowStartupLocation="CenterScreen" PreviewKeyDown="Precice">
     <DockPanel LastChildFill="True">
 
         <!-- Menu Bar -->
@@ -14,7 +14,7 @@
                 <MenuItem.Icon>
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8A5;"/>
                 </MenuItem.Icon>
-                <MenuItem Header="New" Click="Add_Click">
+                <MenuItem Header="New" InputGestureText="Ctrl+N" Click="Add_Click">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/>
                     </MenuItem.Icon>
@@ -60,13 +60,12 @@
                 <MenuItem.Icon>
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                 </MenuItem.Icon>
-                <MenuItem Header="Edit" Click="EditEntitet_Click">
+                <MenuItem Header="Edit" InputGestureText="Ctrl+E" Click="EditEntitet_Click">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Delete" Click="DeletePosetilac_Click"
-                          IsEnabled="{Binding IsSelected, ElementName=PosetiociTab}">
+                <MenuItem Header="Delete" InputGestureText="Del" Click="Delete_Click">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;"/>
                     </MenuItem.Icon>
@@ -88,22 +87,22 @@
         <ToolBar DockPanel.Dock="Top">
 
             <Button x:Name="AddButton"
-        ToolTip="Dodaj novi entitet"
+        ToolTip="Dodaj novi entitet (Ctrl+N)"
         Width="35" Height="35"
         Click="Add_Click">
-                <TextBlock Text="+" FontSize="24"/>
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="17"/>
             </Button>
 
             <Button x:Name="EditButton" Click="EditEntitet_Click"
-            ToolTip="Izmeni izabrani entitet"
+            ToolTip="Izmeni izabrani entitet (Ctrl+E)"
             Width="35" Height="35">
-                <TextBlock Text="✎" FontSize="24"/>
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="17"/>
             </Button>
 
-            <Button x:Name="DeleteButton"
-            ToolTip="Obriši izabrani entitet"
+            <Button x:Name="DeleteButton" Click="Delete_Click"
+            ToolTip="Obriši izabrani entitet (Del)"
             Width="35" Height="35">
-                <TextBlock Text="✕" FontSize="24"/>
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="17"/>
             </Button>
 
             <Separator/>
@@ -113,10 +112,10 @@
              VerticalContentAlignment="Center"
              ToolTip="Unesite kriterijum pretrage"/>
 
-            <Button x:Name="SearchButton"
-            ToolTip="Pretraži"
+            <Button x:Name="SearchButton" Click="Pretrazi_Click"
+            ToolTip="Pretraži (Ctrl+F, Enter). Prazan upit vraća sve redove."
             Width="35" Height="35">
-                <TextBlock Text="🔍" FontSize="18"/>
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" FontSize="17"/>
             </Button>
 
         </ToolBar>
@@ -135,8 +134,7 @@
         </StatusBar>
 
         <!-- Centralni panel -->
-        <!-- Centralni panel -->
-        <TabControl x:Name="MainTabControl">
+        <TabControl x:Name="MainTabControl" SelectionChanged="PromenaTaba">
 
             <TabItem x:Name="PosetiociTab" Header="Posetioci">
                 <DataGrid x:Name="PosetiociDataGrid"
@@ -181,7 +179,7 @@
             </TabItem>
 
             <TabItem x:Name="KnjigeTab" Header="Knjige">
-                <DataGrid x:Name="KnjigeDataGrid"
+                <DataGrid x:Name="KnjigeDataGrid" SelectionMode="Single"
               AutoGenerateColumns="False"
               IsReadOnly="True"
               ItemsSource="{Binding Knjige}" >

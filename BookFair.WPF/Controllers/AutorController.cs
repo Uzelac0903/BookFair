@@ -28,6 +28,20 @@ public class AutorController
 
     public bool Update(Autor autor) => _autorService.Update(autor);
 
+    public bool Delete(string brojKarte, out string poruka)
+    {
+        var izdavaci = new IzdavacService(new IzdavacDAO(DataPath.GetDataDirectory()));
+        if (izdavaci.GetAll().Any(i => i.SefBrojLicneKarte == brojKarte))
+        {
+            poruka = "Autor je šef izdavača. Prvo promenite šefa.";
+            return false;
+        }
+
+        bool obrisan = _autorService.Delete(brojKarte);
+        poruka = obrisan ? string.Empty : "Autor više ne postoji.";
+        return obrisan;
+    }
+
     public List<Autor> GetAll()
     {
         return _autorService.GetAll();

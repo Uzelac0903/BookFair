@@ -35,6 +35,7 @@ namespace BookFair.WPF
 
         private void UcitajPosetioce()
         {
+            PonistiPretragu(PosetiociDataGrid);
             Posetioci.Clear();
 
             foreach (Posetilac posetilac in _posetilacController.GetAll())
@@ -54,12 +55,14 @@ namespace BookFair.WPF
             _knjigaController = new KnjigaController();
 
             DataContext = this;
+            SearchTextBox.ToolTip = "Prezime ili prezime, ime. Za posetioce može i broj karte, ime, prezime.";
             UcitajPosetioce();
             UcitajAutore();
             UcitajKnjige();
         }
         private void UcitajAutore()
         {
+            PonistiPretragu(AutoriDataGrid);
             Autori.Clear();
 
             foreach (Autor autor in _autorController.GetAll())
@@ -69,6 +72,7 @@ namespace BookFair.WPF
         }
         private void UcitajKnjige()
         {
+            PonistiPretragu(KnjigeDataGrid);
             Knjige.Clear();
 
             foreach (Knjiga knjiga in _knjigaController.GetAll())
