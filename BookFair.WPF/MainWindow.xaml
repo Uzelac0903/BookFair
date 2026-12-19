@@ -6,6 +6,9 @@
         xmlns:local="clr-namespace:BookFair.WPF"
         mc:Ignorable="d"
         Title="Sajam knjiga" WindowStartupLocation="CenterScreen" PreviewKeyDown="Precice">
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Save" Executed="Save_Executed"/>
+    </Window.CommandBindings>
     <DockPanel LastChildFill="True">
 
         <!-- Menu Bar -->
@@ -19,7 +22,7 @@
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Save" IsEnabled="False">
+                <MenuItem Header="Save" Command="ApplicationCommands.Save">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;"/>
                     </MenuItem.Icon>

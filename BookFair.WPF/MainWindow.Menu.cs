@@ -1,4 +1,7 @@
 using System.Windows;
+using System.Windows.Input;
+using BookFair.Core.Services;
+using BookFair.Core.Utils;
 
 namespace BookFair.WPF;
 
@@ -25,6 +28,18 @@ public partial class MainWindow
             MessageBox.Show(this, ex.Message, "Učitavanje izdavača nije uspelo",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
+    }
+
+    private void Save_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        SaProveromPodataka(() =>
+        {
+            int broj = SaveService.FlushCsvFiles(DataPath.GetDataDirectory());
+            string poruka = broj == 0
+                ? "Još nema CSV datoteka za čuvanje."
+                : $"Sve potvrđene izmene su sačuvane. Broj CSV datoteka: {broj}.";
+            MessageBox.Show(this, poruka, "Čuvanje", MessageBoxButton.OK, MessageBoxImage.Information);
+        });
     }
 
     private void CloseWindow_Click(object sender, RoutedEventArgs e)
